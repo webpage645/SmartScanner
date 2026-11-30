@@ -1,0 +1,17 @@
+name: Build EXE
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow opencv-python numpy pytesseract pypdf pywin32 pyinstaller
+      - run: pyinstaller --onefile --windowed --hidden-import win32com.client --name SmartScanner scanner.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SmartScanner
+          path: dist/SmartScanner.exe
